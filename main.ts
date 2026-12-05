@@ -452,6 +452,17 @@ function drawBadge(cv: Canvas, cx: number, cy: number, num: number): void {
   drawText(cv, label, Math.round(cx - w / 2), Math.round(cy - 7), 2, WHITE);
 }
 
+// Legend key: white disc with a red ring and a RED numeral, so the number
+// itself is red and stands out against the legend text. Map markers keep
+// the solid-red badge with a white numeral.
+function drawLegendBadge(cv: Canvas, cx: number, cy: number, num: number): void {
+  cv.disc(cx, cy, 14, WHITE);
+  cv.ring(cx, cy, 13, RED);
+  const label = String(num);
+  const w = textWidth(label, 2);
+  drawText(cv, label, Math.round(cx - w / 2), Math.round(cy - 7), 2, RED);
+}
+
 function drawMap(cv: Canvas): void {
   cv.rect(MAP_X, MAP_Y, MAP_W, MAP_H, OCEAN);
   // Graticule every 30 degrees.
@@ -497,7 +508,7 @@ function drawLegend(cv: Canvas): void {
   for (let i = 0; i < STORIES.length; i++) {
     const s = STORIES[i];
     const y = rowY0 + i * rowH;
-    drawBadge(cv, 76, y + 11, s.num);
+    drawLegendBadge(cv, 76, y + 11, s.num);
     drawText(cv, s.title, 104, y, 3, INK);
     const lines = wrapLines(s.sub, 2, 984 - 104);
     for (let l = 0; l < lines.length; l++) {
@@ -513,6 +524,7 @@ function drawAlso(cv: Canvas): void {
   const bandY = 920;
   const bandH = 84;
   cv.rect(0, bandY, W, bandH, NAVY);
+  cv.rect(0, bandY, W, 3, AMBER); // thin amber rule separating the strip from the legend
   const full = "ALSO: " + ALSO_TEXT;
   const lines = wrapLines(full, 2, 960 - 64);
   for (let l = 0; l < lines.length; l++) {
